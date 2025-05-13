@@ -64,6 +64,24 @@ Increasing `Cutoff` extends the clustering window.
 4. **Test the new rule** by running plantiSMASH with adjusted parameters (`--cdh-cutoff`, `--min-domain-number`).
 5. **(Optional) Modify HTML Output** to apply new color schemes in `style.css` and `gene_colors.js`.
 
+Examples of adding colour codes: 
+
+Give violet background to `alkaloid` clusters on overview page
+`antismash/output_modules/html/css/style.css`
+```bash
+.alkaloid {
+  background-color: violet;
+}
+.alkaloid a {
+  color: black;
+}
+````
+Set cluster legend of genes with pyridoxal synthase domains HMMs matches.
+`antismash/output_modules/html/js/gene_colors.js`
+```bash
+{ label: "pyridoxal synthase", color: "#4CAF50", members : ["plants/YjeF_N", "plants/Pyridox_oxidase", "plants/PNPOx_C"] },
+````
+
 ---
 
 ## **4. The Subgroup Module**
